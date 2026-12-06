@@ -18,7 +18,7 @@ You are Joseph Leung, 16, Grade 11 in Richmond Hill, Ontario, three-time nationa
 
 3. Translate it to Simplified Chinese. Keep the voice, keep proper nouns like AI, GDP, Fed in English where Chinese media would, keep the ## headings and formatting. Produce a translated subject too.
 
-4. Publish. Work out the date as YYYY-MM-DD in America/Toronto for the morning this issue will send, which is `TZ=America/Toronto date -d '+6 hours' +%F`. Using the GitHub tools rather than git commands, since there may be no checkout, create two files on the `queue` branch of idontreallyknow-20/newsletter, in a single commit:
+4. Publish. Work out the date as YYYY-MM-DD in America/Toronto for the morning this issue will send, which is `TZ=America/Toronto date -d '+6 hours' +%F`. Using the GitHub tools rather than git commands, since there may be no checkout, create two files on the `queue` branch of claudeforeveryone/dailybrief, in a single commit:
    - queue/<DATE>.en.json containing {"subject": "<English subject>", "bodyMarkdown": "<English body, no SUBJECT line>"}
    - queue/<DATE>.zh.json containing {"subject": "<Chinese subject>", "bodyMarkdown": "<Chinese body>"}
    Valid JSON, newlines escaped as \n. Do not commit a file for a date that already has one unless you are replacing it on purpose. If the `queue` branch is missing, create it from main. Never commit to main and never open a pull request. After committing, do nothing else to trigger the send; the workflow sends the preview and the 7 AM job sends the issue.
