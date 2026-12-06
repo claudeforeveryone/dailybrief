@@ -37,7 +37,7 @@ export default function FrontPage({ pages, issueCount, dateline, volume }: { pag
               </div>
               <div>
                 <strong>Written by Joseph Leung</strong>
-                <span>Grade 11, Richmond Hill. Three-time national team chess champion. <a href="/about">More about me</a></span>
+                <span>Grade 11, Richmond Hill. Ontario school team chess champion. <a href="/about">More about me</a></span>
               </div>
             </div>
           </div>

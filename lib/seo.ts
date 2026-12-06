@@ -13,8 +13,8 @@ export const HUB_URL = 'https://joseph-leung.vercel.app'
 // The earlier hub, kept in sameAs so old links still tie to the same person.
 export const OLD_HUB_URL = 'https://josephleung-site.vercel.app'
 export const PERSON_ID = `${HUB_URL}/#joseph`
-export const AUTHOR_DESCRIPTION = 'Joseph Leung is the founder and writer of Daily Brief (dailybriefhq.com), a morning newsletter on economics and AI. He is a Grade 11 student in Richmond Hill, Ontario, and a retired national-level chess player who won the Canadian national team championship three times. His team placed in the top 12 at the Rotman Boardroom case competition, and he is co-founder and CEO of NerfChess.'
-export const SITE_DESCRIPTION = 'Daily Brief (dailybriefhq) is a morning newsletter on economics and AI, written before school by Joseph Leung, a Grade 11 student and three-time national team chess champion in Richmond Hill, Ontario. Free, in English and Chinese.'
+export const AUTHOR_DESCRIPTION = 'Joseph Leung is the founder and writer of Daily Brief (dailybriefhq.com), a morning newsletter on economics and AI. He is a Grade 11 student in Richmond Hill, Ontario, and an Ontario school team chess champion who played for Team Ontario against Quebec and placed 6th of 122 in U14 at the 2024 Canadian Youth Chess Championship. His team placed in the top 12 at the Rotman Boardroom case competition, and he is co-founder and CEO of NerfChess.'
+export const SITE_DESCRIPTION = 'Daily Brief (dailybriefhq) is a morning newsletter on economics and AI, written before school by Joseph Leung, a Grade 11 student and Ontario school team chess champion in Richmond Hill, Ontario. Free, in English and Chinese.'
 
 // Public chess records. Linked from the About page and the Person entity so a
 // search for the name resolves to one person.
@@ -78,7 +78,7 @@ export function personJsonLd() {
     nationality: { '@type': 'Country', name: 'Canada' },
     knowsAbout: KNOWS_ABOUT,
     knowsLanguage: ['en', 'zh'],
-    award: ['Three-time Canadian national team chess champion', 'Top 12, Rotman Boardroom case competition'],
+    award: ['Ontario school team chess champion', '6th of 122, U14, Canadian Youth Chess Championship 2024', 'Top 12, Rotman Boardroom case competition'],
     alumniOf: { '@type': 'EducationalOrganization', name: 'York Region District School Board' },
     sameAs: [...SAME_AS, `${SITE_URL}/about`],
     worksFor: { '@id': `${SITE_URL}/#publication` },

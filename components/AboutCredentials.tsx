@@ -49,7 +49,7 @@ export default function AboutCredentials() {
         </Reveal>
 
         <dl className="ledger">
-          <div className="ledger-row"><dt className="t-mono">Chess</dt><dd>Three-time national team champion. Competed at the national level before retiring from tournament play (<a href={CHESS_PROFILES.fide.url} rel="me noopener" target="_blank" style={LINK}>FIDE</a>, <a href={CHESS_PROFILES.cfc.url} rel="me noopener" target="_blank" style={LINK}>CFC</a>).</dd></div>
+          <div className="ledger-row"><dt className="t-mono">Chess</dt><dd>Ontario school team champion, Team Ontario in the Ontario vs Quebec match (2024 to 2026), 6th of 122 in U14 at the 2024 Canadian Youth Chess Championship. Records: (<a href={CHESS_PROFILES.fide.url} rel="me noopener" target="_blank" style={LINK}>FIDE</a>, <a href={CHESS_PROFILES.cfc.url} rel="me noopener" target="_blank" style={LINK}>CFC</a>).</dd></div>
           <div className="ledger-row"><dt className="t-mono">Business</dt><dd>Top 12 team at the Rotman Boardroom case competition. Co-founder of NerfChess.</dd></div>
           <div className="ledger-row"><dt className="t-mono">School</dt><dd>Grade 11, York Region District School Board.</dd></div>
           <div className="ledger-row"><dt className="t-mono">This brief</dt><dd>Written every school morning, sent about 7:00 AM Eastern, in English and Simplified Chinese.</dd></div>
