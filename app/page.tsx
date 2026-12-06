@@ -75,7 +75,7 @@ export default function HomePage() {
         <section className="home-about" id="about" aria-labelledby="about-h">
           <h2 id="about-h">About</h2>
           <p>Most of what I read about AI is either a press release or a panic. So I read the earnings calls, the Bank of Canada statements and the model release notes, and write down what changed in plain words.</p>
-          <p>I played chess at the national level for years, and the habit stuck: if a claim won&apos;t survive a second look, it doesn&apos;t go in. Outside of this I compete in business cases and build things, like <a href="https://nerfchess.com" rel="noopener" target="_blank">NerfChess</a>. <a href="/about">More about me</a>.</p>
+          <p>I played chess at the national level for years, and the habit stuck: if a claim won&apos;t survive a second look, it doesn&apos;t go in. Outside of this I compete in business cases and run <a href="https://nerfchess.com" rel="noopener" target="_blank">NerfChess</a>, which I co-founded. <a href="/about">More about me</a>.</p>
           {hasTeam && (
             <figure className="team-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}

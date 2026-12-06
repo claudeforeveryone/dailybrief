@@ -9,9 +9,11 @@ export const AUTHOR_FULL_NAME = 'Joseph Wah Sing Leung'
 
 // Joseph's personal hub site. Every project links back to it, and the Person
 // entity uses the hub's @id so search engines merge both sites into one person.
-export const HUB_URL = 'https://josephleung-site.vercel.app'
+export const HUB_URL = 'https://joseph-leung.vercel.app'
+// The earlier hub, kept in sameAs so old links still tie to the same person.
+export const OLD_HUB_URL = 'https://josephleung-site.vercel.app'
 export const PERSON_ID = `${HUB_URL}/#joseph`
-export const AUTHOR_DESCRIPTION = 'Joseph Leung is the founder and writer of Daily Brief (dailybriefhq.com), a morning newsletter on economics and AI. He is a Grade 11 student in Richmond Hill, Ontario, and a retired national-level chess player who won the Canadian national team championship three times. His team placed in the top 12 at the Rotman Boardroom case competition, and he built the chess variant NerfChess.'
+export const AUTHOR_DESCRIPTION = 'Joseph Leung is the founder and writer of Daily Brief (dailybriefhq.com), a morning newsletter on economics and AI. He is a Grade 11 student in Richmond Hill, Ontario, and a retired national-level chess player who won the Canadian national team championship three times. His team placed in the top 12 at the Rotman Boardroom case competition, and he is co-founder and CEO of NerfChess.'
 export const SITE_DESCRIPTION = 'Daily Brief (dailybriefhq) is a morning newsletter on economics and AI, written before school by Joseph Leung, a Grade 11 student and three-time national team chess champion in Richmond Hill, Ontario. Free, in English and Chinese.'
 
 // Public chess records. Linked from the About page and the Person entity so a
@@ -34,6 +36,7 @@ export const PROFILE_LINKS = {
 // name to one entity, so keep this list in step with the hub site.
 export const SAME_AS: string[] = [
   HUB_URL,
+  OLD_HUB_URL,
   PROFILE_LINKS.linkedin,
   PROFILE_LINKS.github,
   CHESS_PROFILES.fide.url,
@@ -61,7 +64,7 @@ export function personJsonLd() {
     url: HUB_URL,
     image: `${SITE_URL}/joseph.jpg`,
     description: AUTHOR_DESCRIPTION,
-    jobTitle: 'Founder, Daily Brief',
+    jobTitle: ['Founder, Daily Brief', 'Co-founder and CEO, NerfChess'],
     birthDate: '2010',
     identifier: [
       { '@type': 'PropertyValue', propertyID: 'FIDE ID', value: CHESS_PROFILES.fide.id, url: CHESS_PROFILES.fide.url },
