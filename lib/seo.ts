@@ -11,7 +11,7 @@ export const AUTHOR_FULL_NAME = 'Joseph Wah Sing Leung'
 // entity uses the hub's @id so search engines merge both sites into one person.
 export const HUB_URL = 'https://josephleung-site.vercel.app'
 export const PERSON_ID = `${HUB_URL}/#joseph`
-export const AUTHOR_DESCRIPTION = 'Joseph Leung is the founder and writer of Daily Brief (dailybriefhq.com), a morning newsletter on economics and AI. He is a Grade 11 student in Richmond Hill, Ontario, and a retired national-level chess player who won the Canadian national team championship three times.'
+export const AUTHOR_DESCRIPTION = 'Joseph Leung is the founder and writer of Daily Brief (dailybriefhq.com), a morning newsletter on economics and AI. He is a Grade 11 student in Richmond Hill, Ontario, and a retired national-level chess player who won the Canadian national team championship three times. His team placed in the top 12 at the Rotman Boardroom case competition, and he built the chess variant NerfChess.'
 export const SITE_DESCRIPTION = 'Daily Brief (dailybriefhq) is a morning newsletter on economics and AI, written before school by Joseph Leung, a Grade 11 student and three-time national team chess champion in Richmond Hill, Ontario. Free, in English and Chinese.'
 
 // Public chess records. Linked from the About page and the Person entity so a
@@ -46,7 +46,7 @@ export const SAME_AS: string[] = [
 
 export const KNOWS_ABOUT = [
   'Economics', 'Artificial intelligence', 'Macroeconomics', 'Monetary policy', 'Canadian economy',
-  'Semiconductors', 'Labour markets', 'Housing markets', 'Chess',
+  'Semiconductors', 'Labour markets', 'Housing markets', 'Chess', 'Business case competitions',
 ]
 
 export function personJsonLd() {
@@ -75,7 +75,7 @@ export function personJsonLd() {
     nationality: { '@type': 'Country', name: 'Canada' },
     knowsAbout: KNOWS_ABOUT,
     knowsLanguage: ['en', 'zh'],
-    award: ['Three-time Canadian national team chess champion'],
+    award: ['Three-time Canadian national team chess champion', 'Top 12, Rotman Boardroom case competition'],
     alumniOf: { '@type': 'EducationalOrganization', name: 'York Region District School Board' },
     sameAs: [...SAME_AS, `${SITE_URL}/about`],
     worksFor: { '@id': `${SITE_URL}/#publication` },

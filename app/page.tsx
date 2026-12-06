@@ -5,6 +5,7 @@ import PublicNav from '@/components/PublicNav'
 import PublicSubscribeForm from '@/components/PublicSubscribeForm'
 import SiteFooter from '@/components/SiteFooter'
 import { ARTICLES } from '@/lib/articles'
+import { SITE_URL, AUTHOR_NAME, PERSON_ID } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
@@ -20,13 +21,29 @@ export const metadata: Metadata = {
 // card, no repeated sign-up bands. The form appears once.
 export default function HomePage() {
   const hasPortrait = fs.existsSync(path.join(process.cwd(), 'public', 'joseph.jpg'))
+  const hasTeam = fs.existsSync(path.join(process.cwd(), 'public', 'boardroom-team.jpg'))
+  // The weekly pieces as an ordered list, so search engines can show them as one archive.
+  const listLd = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Daily Brief weekly issues by ${AUTHOR_NAME}`,
+    itemListOrder: 'https://schema.org/ItemListOrderDescending',
+    numberOfItems: ARTICLES.length,
+    itemListElement: ARTICLES.map((a, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE_URL}/issues/${a.slug}`,
+      name: a.title,
+    })),
+    author: { '@id': PERSON_ID },
+  }
 
   return (
     <>
       <PublicNav />
       <main id="main-content" className="home">
         <section className="home-intro" id="subscribe" aria-labelledby="intro-h">
-          <h1 id="intro-h" className="sr-only">Daily Brief</h1>
+          <h1 id="intro-h" className="sr-only">Daily Brief by Joseph Leung: a morning newsletter on economics and AI</h1>
           <div className="intro-row">
             {hasPortrait && (
               // eslint-disable-next-line @next/next/no-img-element
@@ -58,8 +75,16 @@ export default function HomePage() {
         <section className="home-about" id="about" aria-labelledby="about-h">
           <h2 id="about-h">About</h2>
           <p>Most of what I read about AI is either a press release or a panic. So I read the earnings calls, the Bank of Canada statements and the model release notes, and write down what changed in plain words.</p>
-          <p>I played chess at the national level for years, and the habit stuck: if a claim won&apos;t survive a second look, it doesn&apos;t go in. <a href="/about">More about me</a>.</p>
+          <p>I played chess at the national level for years, and the habit stuck: if a claim won&apos;t survive a second look, it doesn&apos;t go in. Outside of this I compete in business cases and build things, like <a href="https://nerfchess.com" rel="noopener" target="_blank">NerfChess</a>. <a href="/about">More about me</a>.</p>
+          {hasTeam && (
+            <figure className="team-photo">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/boardroom-team.jpg" alt="Joseph Leung and his team in suits at the Rotman Boardroom case competition" width={960} height={720} loading="lazy" decoding="async" />
+              <figcaption>My team at Rotman&apos;s Boardroom case competition. We finished top 12.</figcaption>
+            </figure>
+          )}
         </section>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(listLd) }} />
       </main>
       <SiteFooter />
     </>
