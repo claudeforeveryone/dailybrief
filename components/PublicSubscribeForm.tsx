@@ -83,7 +83,7 @@ export default function PublicSubscribeForm({ id: idProp }: { id?: string } = {}
         </button>
       </form>
       {status === 'error' && <p id={`${id}-error`} role="alert" className="field-error">{errMsg}</p>}
-      <p className="field-note">Free. No spam. One click to leave, and you can change language or frequency from any email.</p>
+      <p className="field-note">You can unsubscribe or switch language from the bottom of any email.</p>
     </div>
   )
 }

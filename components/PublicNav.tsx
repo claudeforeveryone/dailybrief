@@ -24,7 +24,7 @@ export default function PublicNav() {
     <>
       <header className="mast">
         <a href="/" className="mast-brand">
-          <span className="mast-word">Daily<i>.</i>Brief</span>
+          <span className="mast-word">Daily Brief</span>
           <span className="sr-only">home</span>
         </a>
         <nav aria-label="Sections">
