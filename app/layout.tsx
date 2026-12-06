@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   authors: [{ name: AUTHOR_NAME, url: HUB_URL }],
   creator: AUTHOR_NAME,
   publisher: 'Daily Brief',
-  keywords: ['dailybriefhq', 'dailybriefhq.com', 'Daily Brief HQ', 'Daily Brief', 'Joseph Leung', 'Joseph Leung newsletter', 'Joseph Leung chess', 'Joseph Leung Richmond Hill', 'economics newsletter', 'AI newsletter', 'Canadian economics newsletter', 'Richmond Hill', 'Ontario', 'chess champion', 'Grade 11', 'Canadian economy', 'artificial intelligence', 'Bank of Canada'],
+  keywords: ['dailybriefhq', 'dailybriefhq.com', 'Daily Brief HQ', 'Daily Brief', 'Joseph Leung', 'Joseph Leung newsletter', 'Joseph Leung chess', 'Joseph Leung Richmond Hill', 'Joseph Leung Rotman', 'Joseph Leung NerfChess', 'economics newsletter', 'AI newsletter', 'Canadian economics newsletter', 'Richmond Hill', 'Ontario', 'chess champion', 'Grade 11', 'Canadian economy', 'artificial intelligence', 'Bank of Canada'],
   alternates: { types: { 'application/rss+xml': [{ url: '/feed.xml', title: 'Daily Brief RSS' }] } },
   openGraph: {
     siteName: 'Daily Brief',
@@ -52,9 +52,9 @@ export const viewport: Viewport = { themeColor: [{ media: '(prefers-color-scheme
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   const ld = [personJsonLd(), publicationJsonLd(), websiteJsonLd()]
   return (
-    <html lang="en-CA" className={`${display.variable} ${serif.variable} ${geist.variable} ${geistMono.variable}`}>
+    <html lang="en-CA" suppressHydrationWarning className={`${display.variable} ${serif.variable} ${geist.variable} ${geistMono.variable}`}>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var t=localStorage.getItem('db-theme');if(t!=='light'&&t!=='dark'){t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)}catch(e){}})()` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(function(){try{var m=window.matchMedia('(prefers-color-scheme: dark)');var f=function(){document.documentElement.setAttribute('data-theme',m.matches?'dark':'light')};f();m.addEventListener('change',f)}catch(e){}})()` }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
         <a href="#main-content" className="skip-link">Skip to main content</a>
         <DashboardShell>{children}</DashboardShell>
