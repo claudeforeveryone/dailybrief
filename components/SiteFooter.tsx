@@ -4,9 +4,10 @@ export default function SiteFooter() {
   return (
     <footer className="foot">
       <div className="wrap foot-grid">
-        <a href="/" className="mast-brand"><span className="mast-word">Daily Brief</span></a>
+        <a href="/" className="mast-brand"><span className="mast-word" aria-hidden="true">Daily<i>.</i>Brief</span><span className="sr-only">Daily Brief home</span></a>
         <nav aria-label="Footer">
           <a href="/#issues">Issues</a>
+          <a href="/#topics">Topics</a>
           <a href="/about">About</a>
           <a href="/#subscribe">Subscribe</a>
           <a href="/preferences">Preferences</a>

@@ -2,6 +2,9 @@ import type { Metadata } from 'next'
 import fs from 'fs'
 import path from 'path'
 import PublicNav from '@/components/PublicNav'
+import SmoothScroll from '@/components/SmoothScroll'
+import PageMotion from '@/components/PageMotion'
+import Reveal from '@/components/Reveal'
 import SiteFooter from '@/components/SiteFooter'
 import PublicSubscribeForm from '@/components/PublicSubscribeForm'
 import { ARTICLES } from '@/lib/articles'
@@ -16,6 +19,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   const hasPortrait = fs.existsSync(path.join(process.cwd(), 'public', 'joseph.jpg'))
+  const hasTeam = fs.existsSync(path.join(process.cwd(), 'public', 'boardroom-team.jpg'))
   const ld = [
     { ...personJsonLd(), mainEntityOfPage: `${SITE_URL}/about` },
     { '@context': 'https://schema.org', '@type': 'ProfilePage', mainEntity: { '@id': PERSON_ID }, url: `${SITE_URL}/about` },
@@ -24,10 +28,12 @@ export default function AboutPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
+      <SmoothScroll />
+      <PageMotion />
       <PublicNav />
       <main className="simple" id="main-content">
         <div className="wrap about-grid">
-          <div>
+          <div className="about-photos">
             <div className="portrait">
               {hasPortrait
                 // eslint-disable-next-line @next/next/no-img-element
@@ -35,10 +41,19 @@ export default function AboutPage() {
                 : <div className="portrait-mono" aria-hidden="true"><span>J.</span></div>}
               <div className="portrait-cap"><span className="t-mono">Joseph Leung</span><span className="t-mono">Richmond Hill, ON</span></div>
             </div>
+            {hasTeam && (
+              <Reveal>
+                <figure className="team-photo">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src="/boardroom-team.jpg" alt="Joseph Leung and his team in suits at the Rotman Boardroom case competition" width={960} height={720} loading="lazy" decoding="async" />
+                  <figcaption>My team at Rotman&apos;s Boardroom case competition. We finished top 12.</figcaption>
+                </figure>
+              </Reveal>
+            )}
           </div>
-          <article className="about">
+          <article className="about about-hero">
             <p className="eyebrow">About</p>
-            <h1 className="t-display" style={{ fontSize: 'clamp(34px, 4vw, 52px)', marginBottom: 24 }}>Joseph Leung writes Daily Brief.</h1>
+            <h1 className="t-display">Joseph Leung writes Daily Brief.</h1>
             <p className="copy">I am Joseph Leung, a Grade 11 student in Richmond Hill, Ontario. Every school morning I write a short newsletter on economics and AI, send it to readers in English and Chinese, and then go to first period.</p>
             <p className="copy">Before this I played chess at the national level. I won the national team championship three times and retired from tournament play to spend the same hours on this. The habit carried over: sit with a position until you understand it, and do not publish a claim that will not survive a second look.</p>
             <p className="copy">The plan is Rotman Commerce at the University of Toronto, then companies of my own. I treat this newsletter as the first one: a product, a reader base, and a deadline every morning.</p>
