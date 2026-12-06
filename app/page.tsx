@@ -1,16 +1,10 @@
 import type { Metadata } from 'next'
-import { Suspense } from 'react'
+import fs from 'fs'
+import path from 'path'
 import PublicNav from '@/components/PublicNav'
-import SmoothScroll from '@/components/SmoothScroll'
-import FrontPage from '@/components/hero/FrontPage'
-import PageMotion from '@/components/PageMotion'
-import TodaysIssue from '@/components/TodaysIssue'
-import AboutCredentials from '@/components/AboutCredentials'
-import Beats from '@/components/Beats'
-import ArchiveGrid, { type ArchiveItem } from '@/components/ArchiveGrid'
 import PublicSubscribeForm from '@/components/PublicSubscribeForm'
 import SiteFooter from '@/components/SiteFooter'
-import Reveal from '@/components/Reveal'
+import Figure from '@/components/Figure'
 import { ARTICLES } from '@/lib/articles'
 
 export const dynamic = 'force-dynamic'
@@ -22,96 +16,113 @@ export const metadata: Metadata = {
 // The public archive is the fixed set of weekly issues in lib/articles.ts.
 // Daily emails sent from the dashboard stay readable at their /issues/<slug>
 // links but do not appear here, so test sends can never change the front page.
-export default async function HomePage() {
-  const items: ArchiveItem[] = ARTICLES.map(a => ({ slug: a.slug, num: a.num, title: a.title, tag: a.tag, date: a.date, readTime: a.readTime, intro: a.intro, figure: a.figure }))
-  const issueCount = items.length
-  const today = items[0]
-  const counts: Record<string, number> = {}
-  for (const a of items) counts[a.tag] = (counts[a.tag] || 0) + 1
-  const now = new Date()
-  const dateline = now.toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Toronto' })
-  const pages = items.slice(0, 5).reverse().map(a => ({
-    num: a.num, title: a.title, tag: a.tag,
-    date: a.date.replace(/, \d{4}$/, ''),
-    bars: (a.figure?.data ?? [{ value: 40 }, { value: 55 }, { value: 35 }, { value: 70 }, { value: 60 }, { value: 85 }]).slice(0, 7).map(d => d.value),
-  }))
-  // Scale bars to percentages of the max so every mini chart fills its box.
-  for (const p of pages) { const m = Math.max(...p.bars.map(Math.abs), 1); p.bars = p.bars.map(b => Math.round(Math.abs(b) / m * 100)) }
+export default function HomePage() {
+  const [lead, ...rest] = ARTICLES
+  const hasPortrait = fs.existsSync(path.join(process.cwd(), 'public', 'joseph.jpg'))
+  const dateline = new Date().toLocaleDateString('en-CA', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Toronto' })
 
   return (
     <>
-      <SmoothScroll />
-      <PageMotion />
       <PublicNav />
-      <span id="main-content" aria-hidden="true" style={{ position: 'absolute', top: 0 }} />
-
-      <FrontPage pages={pages} issueCount={issueCount} dateline={dateline} volume={`Vol. ${now.getFullYear() - 2025}`} />
-
-      {/* Latest issue */}
-      <section className="band band--paper-2" id="today">
-        <div className="wrap today-grid">
-          <Reveal>
-            <p className="eyebrow">Latest weekly issue</p>
-            <h2 className="t-display" style={{ fontSize: 'clamp(36px, 5vw, 72px)', marginBottom: 20 }}>The long read.</h2>
-            <p className="lede">Once a week, one topic gets the full treatment: four sections, a chart, and a position I am willing to defend. The daily brief lands in your inbox; the weekly issues live here.</p>
-          </Reveal>
-          <Reveal delay={150}>
-            <TodaysIssue num={today.num} title={today.title} intro={today.intro} date={today.date} readTime={today.readTime} href={`/issues/${today.slug}`} />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* About */}
-      <section className="band band--paper" id="about">
-        <div className="sec-num" aria-hidden="true">01</div>
-        <div className="wrap"><AboutCredentials /></div>
-      </section>
-
-      <hr className="rule" />
-
-      {/* Topics */}
-      <section className="band band--paper" id="topics">
-        <div className="sec-num" aria-hidden="true">02</div>
-        <div className="wrap">
-          <Reveal>
-            <div className="sec-head">
-              <div>
-                <p className="eyebrow">Topics</p>
-                <h2 className="t-display">What I cover.</h2>
+      <main id="main-content">
+        <section className="front" aria-label="Daily Brief front page">
+          <div className="wrap">
+            <header className="masthead">
+              <div className="masthead-line">
+                <span>{dateline}</span>
+                <span>Richmond Hill, Ontario</span>
               </div>
-              <span className="copy" style={{ maxWidth: '34ch' }}>The same handful of beats, followed closely enough to notice when something actually changes. Pick one to filter the archive.</span>
+              <div className="masthead-word" aria-hidden="true">Daily<i>.</i>Brief</div>
+              <div className="masthead-line masthead-line--sub">
+                <span>Economics and AI, in English and Chinese</span>
+                <span>Free, about 7:00 AM Eastern</span>
+              </div>
+            </header>
+
+            <div className="front-grid">
+              <div className="front-pitch">
+                <h1 className="t-display">The economy and AI, explained before school.</h1>
+                <p className="lede">
+                  One topic a morning: what actually moved, why it matters if you are not a fund manager, and what to watch next. Five minutes, written by a Grade 11 student in Richmond Hill.
+                </p>
+                <PublicSubscribeForm id="sub-front" />
+                <div className="byline">
+                  <div className="byline-photo">
+                    {hasPortrait
+                      // eslint-disable-next-line @next/next/no-img-element
+                      ? <img src="/joseph.jpg" alt="Joseph Leung" width={96} height={96} />
+                      : <span aria-hidden="true">J</span>}
+                  </div>
+                  <p>
+                    <strong>Joseph Leung</strong>
+                    <span>Grade 11, Richmond Hill. Three-time national team chess champion. <a href="/about">More about me</a></span>
+                  </p>
+                </div>
+              </div>
+
+              {lead && (
+                <article className="lead-story">
+                  <p className="kicker">Latest issue <span>{lead.num}, {lead.date}</span></p>
+                  <h2 className="t-display"><a href={`/issues/${lead.slug}`}>{lead.title}</a></h2>
+                  <p className="lead-intro">{lead.intro}</p>
+                  {lead.figure && <Figure figure={lead.figure} id={`lead-${lead.slug}`} />}
+                  <a className="read-link" href={`/issues/${lead.slug}`}>Read the issue, {lead.readTime.replace(' read', '')}</a>
+                </article>
+              )}
             </div>
-          </Reveal>
-          <Beats counts={counts} />
-        </div>
-      </section>
+          </div>
+        </section>
 
-      <hr className="rule" />
+        <section className="section" id="issues" aria-labelledby="issues-h">
+          <div className="wrap">
+            <div className="sec-head">
+              <h2 className="t-display" id="issues-h">Every weekly issue</h2>
+              <span className="sec-note">{ARTICLES.length} so far. The daily brief goes by email.</span>
+            </div>
+            <ol className="arch-list">
+              {[lead, ...rest].filter(Boolean).map(a => (
+                <li key={a.slug}>
+                  <a href={`/issues/${a.slug}`} className="arch-row">
+                    <span className="num">{a.num}</span>
+                    <span className="row-main">
+                      <span className="title">{a.title}</span>
+                      <span className="summary">{a.summary}</span>
+                    </span>
+                    <span className="row-meta"><span>{a.tag}</span><span>{a.date}</span></span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
 
-      {/* Issues */}
-      <section className="band band--paper" id="issues">
-        <div className="sec-num" aria-hidden="true">03</div>
-        <div className="wrap">
-          <Suspense fallback={null}>
-            <ArchiveGrid items={items} />
-          </Suspense>
-        </div>
-      </section>
+        <section className="section section--tint" id="about" aria-labelledby="about-h">
+          <div className="wrap about-strip">
+            <div className="about-photo">
+              {hasPortrait
+                // eslint-disable-next-line @next/next/no-img-element
+                ? <img src="/joseph.jpg" alt="Joseph Leung, writer of Daily Brief" width={841} height={1036} loading="lazy" decoding="async" />
+                : <div className="portrait-mono" aria-hidden="true"><span>J.</span></div>}
+            </div>
+            <div className="about-text">
+              <h2 className="t-display" id="about-h">Why read a student&apos;s newsletter</h2>
+              <p>Most coverage of AI is either a press release or a panic. I read the earnings calls, the central bank statements and the model release notes, then write down what changed and why it matters to someone who is not a fund manager.</p>
+              <p>Chess taught me to sit with a position until I understand it. That is the whole method here: if a claim will not survive a second look, it does not go in.</p>
+              <a className="read-link" href="/about">About Joseph Leung</a>
+            </div>
+          </div>
+        </section>
 
-      {/* Subscribe */}
-      <section className="band band--ink closing" id="subscribe">
-        <div className="wrap closing-grid">
-          <Reveal>
-            <p className="eyebrow" style={{ color: '#E3453A' }}>Subscribe</p>
-            <h2 className="t-display">Tomorrow&apos;s issue, <em>7:00 AM.</em></h2>
-          </Reveal>
-          <Reveal delay={120}>
-            <p className="copy" style={{ marginBottom: 20 }}>Free. English or Chinese, daily or weekly. One click to leave, and I never sell the list.</p>
-            <PublicSubscribeForm id="sub-closing" />
-          </Reveal>
-        </div>
-      </section>
-
+        <section className="section band--ink closing" id="subscribe" aria-labelledby="sub-h">
+          <div className="wrap closing-grid">
+            <h2 className="t-display" id="sub-h">Get tomorrow&apos;s issue at 7:00 AM.</h2>
+            <div>
+              <p className="closing-copy">Free. English or Chinese, daily or weekly. One click to leave, and the list is never sold.</p>
+              <PublicSubscribeForm id="sub-closing" />
+            </div>
+          </div>
+        </section>
+      </main>
       <SiteFooter />
     </>
   )
