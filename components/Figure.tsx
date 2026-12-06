@@ -23,7 +23,7 @@ export default function Figure({ figure, mini = false, id }: { figure: FigureSpe
     const d = data[0]
     body = (
       <div>
-        <div className="big">{fmt(d.value, unit)}</div>
+        <div className="big" data-count={d.value}>{fmt(d.value, unit)}</div>
         <div className="big-label">{d.label}</div>
       </div>
     )

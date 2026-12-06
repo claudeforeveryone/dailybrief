@@ -14,6 +14,7 @@ import ReadingProgress from '@/components/ReadingProgress'
 import ShareRow from '@/components/ShareRow'
 import SiteFooter from '@/components/SiteFooter'
 import SmoothScroll from '@/components/SmoothScroll'
+import PageMotion from '@/components/PageMotion'
 import Figure from '@/components/Figure'
 
 export const dynamic = 'force-dynamic'
@@ -78,7 +79,7 @@ function Closing() {
     <section className="band band--ink closing">
       <div className="wrap closing-grid">
         <div>
-          <p className="eyebrow" style={{ color: '#E3453A' }}>Subscribe</p>
+          <p className="eyebrow">Subscribe</p>
           <h2 className="t-display" style={{ fontSize: 'clamp(36px, 6vw, 88px)' }}>The next one, <em>in your inbox.</em></h2>
         </div>
         <div>
@@ -109,6 +110,7 @@ export default async function IssuePage(props: { params: Promise<{ slug: string 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
         <ReadingProgress />
         <SmoothScroll />
+        <PageMotion />
         <PublicNav />
         <span id="main-content" aria-hidden="true" style={{ position: 'absolute', top: 0 }} />
         <Head tag={article.tag} num={article.num} date={article.date} readTime={article.readTime} title={article.title} intro={article.intro} />
@@ -156,6 +158,7 @@ export default async function IssuePage(props: { params: Promise<{ slug: string 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <ReadingProgress />
       <SmoothScroll />
+      <PageMotion />
       <PublicNav />
       <Head tag="Daily" num={email.issueDate ?? ''} date={sentDate} readTime={`${Math.max(2, Math.round(words / 220))} min read`} title={email.subject} intro={email.previewText ?? ''} />
       <div className="art-body">
