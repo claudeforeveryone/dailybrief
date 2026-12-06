@@ -30,7 +30,7 @@ export default function HomePage() {
           <div className="intro-row">
             {hasPortrait && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img className="intro-photo" src="/joseph.jpg" alt="Joseph Leung" width={88} height={88} />
+              <img className="intro-photo" src="/joseph-face.jpg" alt="Joseph Leung" width={88} height={88} />
             )}
             <p className="intro-text">
               I&apos;m Joseph, a Grade 11 student in Richmond Hill. Each school morning I send a short email about one thing in the economy or AI: what moved, why, and what to watch. It goes out around 7 in English or Chinese, and it&apos;s free.
